@@ -95,12 +95,9 @@
                     <path d="M338,342.491L254,342.491" style="fill:none;stroke:black;stroke-width:1px;stroke-dasharray:2,3,0,0;"/>
                 </g>
                 <g transform="matrix(0.107406,0,0,0.115488,118.451,70.4518)">
-                    <path d="M338,342.491L254,342.491" style="fill:none;stroke:black;stroke-width:1px;stroke-dasharray:2,3,0,0;"/>
-                </g>
-                <g transform="matrix(0.107406,0,0,0.115488,128.118,70.4518)">
                     <path d="M321,337.491L321,337.493C321,338.819 320.473,340.09 319.536,341.027C318.599,341.965 317.328,342.491 316.002,342.491L254,342.491" style="fill:none;stroke:black;stroke-width:1px;stroke-dasharray:2,3,0,0;"/>
                 </g>
-                <g transform="matrix(0.107406,0,0,0.115488,128.118,70.4518)">
+                <g transform="matrix(0.107406,0,0,0.115488,118.451,70.4518)">
                     <path d="M321,326.991L321,331.491" style="fill:none;stroke:black;stroke-width:1px;stroke-dasharray:2,3,0,0;"/>
                 </g>
                 <g transform="matrix(0.107406,0,0,0.115488,118.559,70.4518)">
