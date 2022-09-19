@@ -30,11 +30,7 @@
 ### 1.2.1. getting authorization-header to php
 
 #### 1.2.1.1. Apache:
-add .htaccess to folder with following content:
-
-```
-SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
-```
+add the provided `.htaccess` to the folder, and make sure that the required modules are activated
 
 Also you need to set `AllowOverride` to `All` for the current directory in httpd.conf
 
