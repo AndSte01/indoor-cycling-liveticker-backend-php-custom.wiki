@@ -30,7 +30,16 @@
 ### 1.2.1. getting authorization-header to php
 
 #### 1.2.1.1. Apache:
-add the provided `.htaccess` to the folder, and make sure that the required modules are activated
+add the provided `.htaccess` to the folder, and make sure that the required modules (mod_headers, mod_rewrite) are activated
+
+``` bash
+# enable modules
+a2enmod headers
+a2enmod rewrite
+
+# restart apache
+systemctl restart apache2
+```
 
 Also you need to set `AllowOverride` to `All` for the current directory in httpd.conf
 
