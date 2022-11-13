@@ -9,6 +9,7 @@ This file contains the documentation of the database and it's tables.
     - [1.2.2. competitions](#122-competitions)
     - [1.2.3. disciplines](#123-disciplines)
     - [1.2.4. results](#124-results)
+    - [1.2.5. scoreboard](#125-scoreboard)
   - [1.3. Behavior](#13-behavior)
 
 
@@ -61,6 +62,7 @@ For more detailed information have a look at the [phpMyAdmin report](database-li
 | competition   | `INT`        |    X     |                       | `FOREIGN KEY ... REFERENCES competition(ID) ON DELETE CASCADE ON UPDATE CASCADE` | Id of the competition the discipline is assigned to   |
 | type          | `TINYINT(1)` |    X     | -1                    |                                                                                  | type of the discipline                                |
 | fallback_name | `text`       |          |                       |                                                                                  | The name used in case type couldn't be set            |
+| area          | `TINYINT(1)` |    X     | 1                     |                                                                                  | Area of the competition the discipline takes place on |
 | round         | `TINYINT(1)` |    X     | 0                     | `UNSIGNED`                                                                       | Round of the competition the discipline is located in |
 | finished      | `TINYINT(1)` |    X     | 1                     |                                                                                  | Wether the discipline is finished or not              |
 
@@ -78,6 +80,17 @@ For more detailed information have a look at the [phpMyAdmin report](database-li
 | time               | `SMALLINT`   |          | 0                     | `UNSIGNED`                                                                      | The current of the program (the competitor presents) in seconds |
 | finished           | `TINYINT(1)` |    X     | 1                     |                                                                                 | Wether the competitor finished or not                           |
 
+### 1.2.5. scoreboard
+| column      | typ          | not null | default               | extra                                                                            | content                                                                                      |
+| ----------- | ------------ | :------: | --------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| ID          | `INT`        |    X     |                       | `AUTO_INCREMENT PRIMARY KEY`                                                     | The id of the scoreboard                                                                     |
+| external_id | `TINYINT(1)` |    X     |                       |                                                                                  | The id used by the client to access the scoreboard (is predictable by client)                |
+| timestamp   | `TIMESTAMP`  |    X     | `current_timestamp()` | `ON UPDATE current_timestamp()`                                                  | Timestamp for calculating deltas                                                             |
+| competition | `INT`        |    X     |                       | `FOREIGN KEY ... REFERENCES competition(ID) ON DELETE CASCADE ON UPDATE CASCADE` | Id of the competition the scoreboard is assigned to                                          |
+| content     | `INT`        |    X     | 0                     |                                                                                  | integer describing the content of the scoreboard                                             |
+| custom_text | `text`       |          |                       |                                                                                  | custom text used in case `content == -1`                                                     |
+| timer_state | `TINYINT(1)` |    X     | 0                     |                                                                                  | The current state of the timer (such as started/stopped)                                     |
+| timer_value | `BIGINT`     |    X     | 0                     | `UNSIGNED`                                                                       | the current value of the timer in milliseconds (interpreted as timestamp and/or plain value) |
 
 ## 1.3. Behavior
 A small overview about certain behaviors:

@@ -8,9 +8,10 @@
       - [1.2.1.2. nginx](#1212-nginx)
 
 ## 1.1. Required software
+- Hardware with 64-bit (for scoreboard timers)
 - Webserver
 - MySQL Database server (MariaDb might also work)
-- php in version >8.1, with additional addons:
+- php in version >8.1 (64-bit), with additional addons:
   - php-mysql
 
 ## 1.2. Setup
@@ -47,4 +48,4 @@ For more details have a look at this [stackoverflow](https://stackoverflow.com/q
 
 
 #### 1.2.1.2. nginx
-Works out of the box
+Currently not supported (but might work as well). You must configure nginx to behave similarly as apache with the provided `.htaccess` file.
